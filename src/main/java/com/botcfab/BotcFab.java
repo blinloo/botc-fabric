@@ -423,7 +423,7 @@ public class BotcFab implements ModInitializer {
                     //sign on wall theatre
                     placeWallSign(world, mapCoords.get(assignedColour).lampsVoteMarker.up(1).south(1), Direction.SOUTH, signText, assignedColour, Blocks.DARK_OAK_WALL_SIGN.getDefaultState());
                     //Room signs above door
-                    signType = Blocks.PALE_OAK_WALL_SIGN.getDefaultState();
+                    signType = Blocks.OAK_WALL_SIGN.getDefaultState(); //NO PALE OAK IN THIS VERSION
                     switch (assignedColour) {
                         case "black", "green", "orange":
                             placeWallSign(world, mapCoords.get(assignedColour).homeOutside.up(2), Direction.SOUTH, signText, assignedColour, signType);
