@@ -49,6 +49,7 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.GameMode;
 import net.minecraft.world.GameRules;
 import net.minecraft.world.World;
+import net.minecraft.util.TypedActionResult;
 import org.jetbrains.annotations.NotNull;
 import net.minecraft.state.property.Properties;
 import org.jetbrains.annotations.Nullable;
@@ -1111,6 +1112,7 @@ public class BotcFab implements ModInitializer {
             // Check if the player is holding the specific item and Hand is not empty
             if (itemInHand.getItem() == Items.PAPER) {
                 player.sendMessage(getPlayerOrder(currentGame), false);
+                TypedActionResult<ItemStack> result
                 return ActionResult.SUCCESS;
             }
             //Check for heart pottery shard
