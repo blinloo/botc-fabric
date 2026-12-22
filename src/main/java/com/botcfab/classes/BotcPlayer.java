@@ -221,6 +221,14 @@ public class BotcPlayer {
         showRoleDisplay = !showRoleDisplay;
     }
 
+    public void enableRoleDisplay(){
+        showRoleDisplay = true;
+    }
+
+    public void disableRoleDisplay(){
+        showRoleDisplay = false;
+    }
+
     public boolean showRole(){
         return showRoleDisplay;
     }

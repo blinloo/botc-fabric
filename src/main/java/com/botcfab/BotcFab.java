@@ -12,6 +12,7 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.fabricmc.loader.api.FabricLoader;
@@ -489,6 +490,10 @@ public class BotcFab implements ModInitializer {
                 }
                 if (mapSelected.equals(CITY_MAP)) {
                     world.setBlockState(mapCoords.get(c).lampsVoteMarker, Blocks.WHITE_CARPET.getDefaultState()); //Set lamp to carpet for empty seats
+                    world.setBlockState(mapCoords.get(c).lever, Blocks.WAXED_OXIDIZED_COPPER_TRAPDOOR.getDefaultState()); //Remove lever replace with trapdoor
+                }
+                if (mapSelected.equals(WINTER_MAP)) {
+                    world.setBlockState(mapCoords.get(c).lampsVoteMarker, Blocks.RED_CARPET.getDefaultState()); //Set lamp to carpet for empty seats
                     world.setBlockState(mapCoords.get(c).lever, Blocks.WAXED_OXIDIZED_COPPER_TRAPDOOR.getDefaultState()); //Remove lever replace with trapdoor
                 }
             }
@@ -1104,11 +1109,11 @@ public class BotcFab implements ModInitializer {
         return ActionResult.PASS; // Pass if not right-clicking with the correct item or targeting a player
     }
 
-    private ActionResult onRightClickItem(PlayerEntity playerE, World world, Hand hand) { //Checks if player right-clicked with paper, then sends player order
+    private ActionResult onRightClickItem(PlayerEntity playerE, World world, Hand hand) { //Checks for player right click with item
         ItemStack itemInHand = playerE.getStackInHand(hand);
         ServerPlayerEntity player = (ServerPlayerEntity) playerE;
         if (!itemInHand.isEmpty()) {
-            // Check if the player is holding the specific item and Hand is not empty
+            //Check if item is paper, then shows player order
             if (itemInHand.getItem() == Items.PAPER) {
                 player.sendMessage(getPlayerOrder(currentGame), false);
                 return ActionResult.SUCCESS;
@@ -1138,9 +1143,22 @@ public class BotcFab implements ModInitializer {
                 }
             }
 
-            //Check for nether star
+            //Check for nether star, disable role display
             if (itemInHand.getItem() == Items.NETHER_STAR) {
-                currentGame.findPlayer(player).toggleRoleDisplay();
+                currentGame.findPlayer(player).disableRoleDisplay();
+                return ActionResult.SUCCESS;
+            }
+        }
+        return ActionResult.PASS;
+    }
+
+    private ActionResult onLeftClickItem(PlayerEntity playerE, World world, Hand hand, BlockPos pos, Direction direction) { //Checks for player right click with item
+        ItemStack itemInHand = playerE.getStackInHand(hand);
+        ServerPlayerEntity player = (ServerPlayerEntity) playerE;
+        if (!itemInHand.isEmpty()) {
+            //Check for nether star, enable role display
+            if (itemInHand.getItem() == Items.NETHER_STAR) {
+                currentGame.findPlayer(player).enableRoleDisplay();
                 return ActionResult.SUCCESS;
             }
         }
@@ -1589,6 +1607,7 @@ public class BotcFab implements ModInitializer {
         //Register events
         UseEntityCallback.EVENT.register(this::onRightClickEntity);
         UseItemCallback.EVENT.register(this::onRightClickItem);
+        AttackBlockCallback.EVENT.register(this::onLeftClickItem);
 
         //Register chat commands
         CommandRegistrationCallback.EVENT.register(BotcFab::registerCommands);
