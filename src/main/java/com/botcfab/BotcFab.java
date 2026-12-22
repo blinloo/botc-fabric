@@ -312,6 +312,7 @@ public class BotcFab implements ModInitializer {
                 MINIGAMES_POS = new BlockPos(-120, -27, -13);
                 LEAVE_VC_TRIGGER_POS = new BlockPos(18,-37,12);
                 TOWN_VC_TRIGGER_POS = new BlockPos(16,-37,12);
+                break;
             case CITY_MAP:
                 POSSIBLE_COLOURS = List.of("white","red","orange","yellow","lime","green","cyan","light_blue","blue","purple","magenta","pink");
                 EXECUTE_POS = new BlockPos(79, 0, -535); //Position to place redstone block to trigger execution.
@@ -324,11 +325,12 @@ public class BotcFab implements ModInitializer {
         }
         maxPlayers = POSSIBLE_COLOURS.size();
 
+        LOGGER.info("Possible colours: " + POSSIBLE_COLOURS);
+        LOGGER.info("Colour key set: " + mapCoords.keySet());
+        LOGGER.info("Map selected: " + mapSelected);
         // Loop through all colours in map
-        LOGGER.info(mapCoords.keySet().toString());
         for (String i : mapCoords.keySet()) {
             // Set all lamps and status markers to netherite and levers to air
-            LOGGER.info("current colour ket: " + i);
             world.setBlockState(mapCoords.get(i).blockUnderLever, Blocks.NETHERITE_BLOCK.getDefaultState());
             world.setBlockState(mapCoords.get(i).lever, Blocks.AIR.getDefaultState());
             world.setBlockState(mapCoords.get(i).lampsVoteMarker, Blocks.COAL_BLOCK.getDefaultState());
@@ -480,6 +482,7 @@ public class BotcFab implements ModInitializer {
         srv.sendMessage(Text.literal("Total players: "+ playerTotal));
 
         //Remove votes and signs for missing players
+        LOGGER.info(POSSIBLE_COLOURS.toString());
         for (String c:POSSIBLE_COLOURS){
             if (currentGame.getPlayerAtColour(c) == null){
                 world.setBlockState(mapCoords.get(c).blockUnderLever, Blocks.NETHERITE_BLOCK.getDefaultState()); //Set player indicator to netherite
@@ -496,7 +499,7 @@ public class BotcFab implements ModInitializer {
                 }
                 if (mapSelected.equals(WINTER_MAP)) {
                     world.setBlockState(mapCoords.get(c).lampsVoteMarker, Blocks.RED_CARPET.getDefaultState()); //Set lamp to carpet for empty seats
-                    world.setBlockState(mapCoords.get(c).lever, Blocks.WAXED_OXIDIZED_COPPER_TRAPDOOR.getDefaultState()); //Remove lever replace with trapdoor
+                    world.setBlockState(mapCoords.get(c).lever, Blocks.RED_CARPET.getDefaultState()); //Remove lever replace with trapdoor
                 }
             }
         }
@@ -1208,6 +1211,8 @@ public class BotcFab implements ModInitializer {
 
                                     if (MAPS.contains(map)) {
                                         mapSelected = map;
+                                        LOGGER.info("Map change to: " + map);
+                                        context.getSource().sendFeedback(() -> Text.literal("Map changed to " + map), false);
                                     } else {
                                         context.getSource().sendFeedback(() -> Text.literal("Invalid map specified, setting to default"), false);
                                         mapSelected = DEFAULT_MAP;
