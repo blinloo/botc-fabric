@@ -8,15 +8,21 @@ import net.minecraft.block.LeverBlock;
 import net.minecraft.block.entity.SignBlockEntity;
 import net.minecraft.block.entity.SignText;
 import net.minecraft.block.enums.BlockFace;
+import net.minecraft.component.ComponentType;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.*;
+import net.minecraft.data.SnbtProvider;
+import net.minecraft.enchantment.Enchantment;
+import net.minecraft.enchantment.Enchantments;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.item.DyeItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
+import net.minecraft.predicate.item.CustomDataPredicate;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.state.property.Properties;
+import net.minecraft.text.NbtTextContent;
 import net.minecraft.text.Style;
 import net.minecraft.text.Text;
 import net.minecraft.text.TextColor;
@@ -27,6 +33,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 
 import java.util.*;
+import java.util.function.Predicate;
 
 import static com.botcfab.FormattingHelper.*;
 
@@ -235,10 +242,15 @@ public class ItemUtils {
         playerOrder.set(DataComponentTypes.RARITY, Rarity.UNCOMMON);
         items.add(playerOrder);
 
-        //Note taking item
+        //Note-taking item
         ItemStack noteBook = new ItemStack(Items.WRITABLE_BOOK);
         noteBook.set(DataComponentTypes.RARITY, Rarity.RARE);
         items.add(noteBook);
+
+        //Toggle role show item
+        ItemStack netherstar = setCustomName(new ItemStack(Items.NETHER_STAR),Text.literal("Toggle show role"));
+        netherstar.set(DataComponentTypes.RARITY, Rarity.EPIC);
+        items.add(netherstar);
 
         for (ItemStack i:items){
             if (!player.getInventory().contains(i)) { //Checks if player already has item
@@ -254,12 +266,15 @@ public class ItemUtils {
         ItemStack netherstar = new ItemStack(Items.NETHER_STAR);
 
         //Supposed to remove old nether stars
-        while (player.getInventory().getSlotWithStack(netherstar) != -1){
-            player.getInventory().removeStack(player.getInventory().getSlotWithStack(netherstar));
+        for (int i = 0; i < player.getInventory().size();i++){
+            if (player.getInventory().getStack(i).isOf(Items.NETHER_STAR)){
+                player.getInventory().removeStack(i);
+            }
         }
 
         netherstar = setCustomName(netherstar, formatRoleName(role)); //Set name of nether star to role
         netherstar = setCustomLore(netherstar, formatRoleDesc(role),TextColor.fromFormatting(Formatting.GRAY)); //Set Lore of nether star to role description
+
         player.getInventory().insertStack(netherstar);
     }
 

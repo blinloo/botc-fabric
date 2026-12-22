@@ -505,9 +505,9 @@ public class BotcFab implements ModInitializer {
 
             for (BotcPlayer p : currentGame.getPlayers()) { //Give players in game the items they need, book, teleport items, paper and role item (nether star)
                 givePlayerGameItems(p.getPlayer());
-                if (p.getRole() != null){
-                    givePlayerRole(p.getPlayer(),p.getRole());
-                }
+//                if (p.getRole() != null){
+//                    givePlayerRole(p.getPlayer(),p.getRole());
+//                }
             }
             teleportPlayers("home", currentGame); //teleports onlinePlayers to homes
             sendMessageToPlayers(getPlayerOrder(currentGame), playerMgr.getPlayerList()); //Sends player order to all onlinePlayers
@@ -931,7 +931,7 @@ public class BotcFab implements ModInitializer {
                         } else {
                             p.removeStatusEffect(StatusEffects.GLOWING);
                         }
-                        if (currentGame.getRoleVisible()) {
+                        if (currentGame.getRoleVisible() || player.showRole()) {
                             if (player.getRole() != null) {
                                 //Shows roles on player action bar
                                 showActionBar(p, formatRoleName(player.getRole())); //Text.literal(player.getRole().getName())
@@ -1136,6 +1136,12 @@ public class BotcFab implements ModInitializer {
                     SelectionInventory.openMenu(player);
                     return ActionResult.SUCCESS;
                 }
+            }
+
+            //Check for nether star
+            if (itemInHand.getItem() == Items.NETHER_STAR) {
+                currentGame.findPlayer(player).toggleRoleDisplay();
+                return ActionResult.SUCCESS;
             }
         }
         return ActionResult.PASS;

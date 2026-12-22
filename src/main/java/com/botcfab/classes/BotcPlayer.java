@@ -17,6 +17,7 @@ public class BotcPlayer {
     boolean loseGhostVote;
     boolean willSurviveExecution;
     boolean currentlyBeingExecuted;
+    boolean showRoleDisplay;
     int position;
     int voteCountsAs; //How many votes this players vote will count as for executions
     String colour; //Colour assigned to player
@@ -49,6 +50,7 @@ public class BotcPlayer {
         this.loseGhostVote = true; //Change to false for banshee on ability activation
         this.willSurviveExecution = false;
         this.currentlyBeingExecuted = false;
+        this.showRoleDisplay = true;
         if (p != null) {
             this.player = p;
             this.playerName = p.getStyledDisplayName();
@@ -213,6 +215,14 @@ public class BotcPlayer {
 
     public boolean getExecutionStatus(){
         return this.currentlyBeingExecuted;
+    }
+
+    public void toggleRoleDisplay(){
+        showRoleDisplay = !showRoleDisplay;
+    }
+
+    public boolean showRole(){
+        return showRoleDisplay;
     }
 
     public void changeLoseGhostVote(boolean newValue){
