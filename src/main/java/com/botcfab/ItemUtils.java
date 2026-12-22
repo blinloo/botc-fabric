@@ -219,19 +219,23 @@ public class ItemUtils {
 
     static void givePlayerGameItems(ServerPlayerEntity player){
         ArrayList<ItemStack> items = new ArrayList<>();
-        ItemStack grimoire = setCustomName(new ItemStack(Items.HEART_POTTERY_SHERD),Text.literal("Return home"));
-        grimoire.set(DataComponentTypes.RARITY, Rarity.RARE);
-        grimoire.remove(DataComponentTypes.HIDE_TOOLTIP); //Might not do anything
-        items.add(grimoire);
+        //Return home item
+        ItemStack returnHome = setCustomName(new ItemStack(Items.HEART_POTTERY_SHERD),Text.literal("Return home"));
+        returnHome.set(DataComponentTypes.RARITY, Rarity.RARE);
+        returnHome.remove(DataComponentTypes.HIDE_TOOLTIP); //Might not do anything
+        items.add(returnHome);
 
+        //Travel to minigames item
         ItemStack minigameCompass = setCustomName(new ItemStack(Items.RECOVERY_COMPASS),Text.literal("Go to Minigames"));
         minigameCompass.set(DataComponentTypes.RARITY, Rarity.RARE);
         items.add(minigameCompass);
 
+        //Show player order item
         ItemStack playerOrder = setCustomName(new ItemStack(Items.PAPER),Text.literal("Get Player Order"));
         playerOrder.set(DataComponentTypes.RARITY, Rarity.UNCOMMON);
         items.add(playerOrder);
 
+        //Note taking item
         ItemStack noteBook = new ItemStack(Items.WRITABLE_BOOK);
         noteBook.set(DataComponentTypes.RARITY, Rarity.RARE);
         items.add(noteBook);
@@ -249,12 +253,11 @@ public class ItemUtils {
     static void givePlayerRole(ServerPlayerEntity player, BotcRole role){
         ItemStack netherstar = new ItemStack(Items.NETHER_STAR);
 
-        if (player.getInventory().contains(netherstar)){
-            do {
-                player.getInventory().removeStack(player.getInventory().getSlotWithStack(netherstar));
-            } while (player.getInventory().getSlotWithStack(netherstar) != -1);
-
+        //Supposed to remove old nether stars
+        while (player.getInventory().getSlotWithStack(netherstar) != -1){
+            player.getInventory().removeStack(player.getInventory().getSlotWithStack(netherstar));
         }
+
         netherstar = setCustomName(netherstar, formatRoleName(role)); //Set name of nether star to role
         netherstar = setCustomLore(netherstar, formatRoleDesc(role),TextColor.fromFormatting(Formatting.GRAY)); //Set Lore of nether star to role description
         player.getInventory().insertStack(netherstar);
