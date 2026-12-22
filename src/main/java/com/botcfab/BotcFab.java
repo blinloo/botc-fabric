@@ -325,8 +325,10 @@ public class BotcFab implements ModInitializer {
         maxPlayers = POSSIBLE_COLOURS.size();
 
         // Loop through all colours in map
+        LOGGER.info(mapCoords.keySet().toString());
         for (String i : mapCoords.keySet()) {
             // Set all lamps and status markers to netherite and levers to air
+            LOGGER.info("current colour ket: " + i);
             world.setBlockState(mapCoords.get(i).blockUnderLever, Blocks.NETHERITE_BLOCK.getDefaultState());
             world.setBlockState(mapCoords.get(i).lever, Blocks.AIR.getDefaultState());
             world.setBlockState(mapCoords.get(i).lampsVoteMarker, Blocks.COAL_BLOCK.getDefaultState());
