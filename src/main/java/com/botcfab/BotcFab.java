@@ -247,8 +247,8 @@ public class BotcFab implements ModInitializer {
                         .setStyle(Style.EMPTY.withColor(Formatting.GOLD));
                 NIGHT_MESSAGE = Text.literal("You feel a chill in the air 🌙")
                         .setStyle(Style.EMPTY.withColor(Formatting.BLUE));
-                KILL_TEXT = Text.literal(" tried to ")
-                        .append(Text.literal("unionize").setStyle(Style.EMPTY.withColor(TextColor.fromFormatting(Formatting.DARK_RED))));
+                KILL_TEXT = Text.literal(" has ")
+                        .append(Text.literal("died.").setStyle(Style.EMPTY.withColor(TextColor.fromFormatting(Formatting.DARK_RED))));
                 REVIVE_TEXT = Text.literal(" has experienced a ")
                         .append(Text.literal("Christmas miracle.").setStyle(Style.EMPTY.withColor(TextColor.fromFormatting(Formatting.YELLOW))));
                 EXECUTE_TEXT = Text.literal(" has been ")
