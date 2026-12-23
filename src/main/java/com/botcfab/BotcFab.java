@@ -518,7 +518,7 @@ public class BotcFab implements ModInitializer {
                 if (p.getRole() != null){
                     p.enableRoleDisplay(); //Enables role display
                     //givePlayerRole(p.getPlayer(),p.getRole()); Gives item for role
-                    showSubtitle(p.getPlayer(),formatRoleDesc(p.getRole())); //Shows role and desc on screen as title
+                    //showSubtitle(p.getPlayer(),formatRoleDesc(p.getRole())); //Shows role and desc on screen as title
                     showTitle(p.getPlayer(),formatRoleName(p.getRole()));
                 }
             }
@@ -952,8 +952,9 @@ public class BotcFab implements ModInitializer {
                         }
                         ItemStack offhand = p.getOffHandStack();
                         if (offhand.isOf(Items.NETHER_STAR)){
-                            p.getInventory().insertStack(offhand); //Insert nether star into empty slot
                             p.getInventory().removeStack(40); //Slot 40 = offhand
+                            p.getInventory().insertStack(offhand); //Insert nether star into empty slot
+                            p.getInventory().insertStack(offhand); //Insert nether star into empty slot
                             player.enableRoleDisplay(); //Enable role display for this player
                         }
                     }

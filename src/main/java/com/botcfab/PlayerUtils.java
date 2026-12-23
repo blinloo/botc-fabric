@@ -303,7 +303,7 @@ public class PlayerUtils {
     static void showTitle(ServerPlayerEntity player, Text titleText){
         player.networkHandler.sendPacket(new TitleS2CPacket(titleText));
     }
-    static void showSubtitle(ServerPlayerEntity player, Text subtitleText){
+    static void showSubtitle(ServerPlayerEntity player, Text subtitleText){ //DOES NOT WORK CORRECTLY??
         player.networkHandler.sendPacket(new SubtitleS2CPacket(subtitleText));
     }
     static void showActionBar(ServerPlayerEntity player, Text actionText){
