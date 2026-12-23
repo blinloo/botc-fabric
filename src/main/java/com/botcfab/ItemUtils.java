@@ -249,7 +249,7 @@ public class ItemUtils {
 
         //Toggle role show item
         ItemStack netherstar = setCustomName(new ItemStack(Items.NETHER_STAR),Text.literal("Toggle show role"));
-        netherstar = setCustomLore(netherstar, Text.literal("Left click to show, Right click to hide"),TextColor.fromFormatting(Formatting.GRAY)); //Set Lore of nether star to role description
+        netherstar = setCustomLore(netherstar, Text.literal("Right click to hide role display, place in off-hand to show."),TextColor.fromFormatting(Formatting.GRAY)); //Set Lore of nether star to role description
         netherstar.set(DataComponentTypes.RARITY, Rarity.EPIC);
         items.add(netherstar);
 

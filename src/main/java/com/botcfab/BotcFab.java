@@ -61,8 +61,7 @@ import java.nio.file.Path;
 import java.util.*;
 import java.util.List;
 
-import static com.botcfab.FormattingHelper.formatRoleName;
-import static com.botcfab.FormattingHelper.getPlayerOrder;
+import static com.botcfab.FormattingHelper.*;
 import static com.botcfab.PlayerUtils.*;
 import static  com.botcfab.ItemUtils.*;
 
@@ -515,10 +514,13 @@ public class BotcFab implements ModInitializer {
 
             for (BotcPlayer p : currentGame.getPlayers()) { //Give players in game the items they need, book, teleport items, paper and role item (nether star)
                 givePlayerGameItems(p.getPlayer());
-                p.enableRoleDisplay(); //Enables role display
-//                if (p.getRole() != null){
-//                    givePlayerRole(p.getPlayer(),p.getRole());
-//                }
+
+                if (p.getRole() != null){
+                    p.enableRoleDisplay(); //Enables role display
+                    //givePlayerRole(p.getPlayer(),p.getRole()); Gives item for role
+                    showSubtitle(p.getPlayer(),formatRoleDesc(p.getRole())); //Shows role and desc on screen as title
+                    showTitle(p.getPlayer(),formatRoleName(p.getRole()));
+                }
             }
             teleportPlayers("home", currentGame); //teleports onlinePlayers to homes
             sendMessageToPlayers(getPlayerOrder(currentGame), playerMgr.getPlayerList()); //Sends player order to all onlinePlayers
@@ -920,7 +922,6 @@ public class BotcFab implements ModInitializer {
 
         if (currentGame != null) {
             if (currentGame.getPlayers() != null) {
-                //Code for player death particles and particle effects
                 for (BotcPlayer player : currentGame.getPlayers()) {
                     ServerPlayerEntity p = player.getPlayer();
                     if (p != null) {
@@ -929,7 +930,8 @@ public class BotcFab implements ModInitializer {
                         if (currentGame.invisPlayers()) {
                             if (player.getInvisStatus()) {
                                 p.addStatusEffect(new StatusEffectInstance(StatusEffects.INVISIBILITY, -1, 1, false, false));
-                                //Spooky particles   world.spawnParticles(ParticleTypes.SOUL, p.getX(), p.getY(), p.getZ(), 1, 0.4, 0, 0.4, 0.001);
+                                //Dead player spooky particles
+                                //world.spawnParticles(ParticleTypes.SOUL, p.getX(), p.getY(), p.getZ(), 1, 0.4, 0, 0.4, 0.001);
                             } else {
                                 p.removeStatusEffect(StatusEffects.INVISIBILITY); //Remove invisible for alive onlinePlayers
                             }
@@ -945,8 +947,12 @@ public class BotcFab implements ModInitializer {
                         if (currentGame.getRoleVisible() || player.showRole()) {
                             if (player.getRole() != null) {
                                 //Shows roles on player action bar
-                                showActionBar(p, formatRoleName(player.getRole())); //Text.literal(player.getRole().getName())
+                                showActionBar(p, formatRoleName(player.getRole()).append(" - ").append(formatRoleDesc(player.getRole()))); //Text.literal(player.getRole().getName())
                             }
+                        }
+                        if (p.getOffHandStack().isOf(Items.NETHER_STAR)){
+                            p.getInventory().insertStack(p.getOffHandStack()); //Insert nether star into empty slot
+                            p.getInventory().removeStack(40); //Slot 40 = offhand
                         }
                     }
                 }
@@ -1158,6 +1164,8 @@ public class BotcFab implements ModInitializer {
         return ActionResult.PASS;
     }
 
+    //TODO remove later
+    //This doesn't work at all
     private ActionResult onLeftClickItem(PlayerEntity playerE, World world, Hand hand, BlockPos pos, Direction direction) { //Checks for player right click with item
         ItemStack itemInHand = playerE.getStackInHand(hand);
         ServerPlayerEntity player = (ServerPlayerEntity) playerE;
@@ -1507,7 +1515,7 @@ public class BotcFab implements ModInitializer {
                             context.getSource().sendFeedback(() -> Text.literal("Player invisibility set to " + currentGame.invisPlayers()), false);
                             return 1;
                         }))
-                .then(literal("toggleShownRoles")
+                .then(literal("toggleAllShownRoles")
                         .requires(source -> source.hasPermissionLevel(4))
                         .executes(context -> {
                             currentGame.setRoleVisible(!currentGame.getRoleVisible()); //Sets role visibility to other state
@@ -1519,6 +1527,39 @@ public class BotcFab implements ModInitializer {
                             ServerPlayerEntity player = context.getSource().getPlayer(); //gets player running command
                             if (player != null) {
                                 player.sendMessage(getPlayerOrder(currentGame));
+                            } else {
+                                context.getSource().sendFeedback(() -> Text.literal("No player to send text to, do not run in server console."), false);
+                            }
+                            return 1;
+                        }))
+                .then(literal("showRole")
+                        .executes(context -> {
+                            ServerPlayerEntity player = context.getSource().getPlayer(); //gets player running command
+                            if (player != null) {
+                                BotcPlayer p = currentGame.findPlayer(player);
+                                p.enableRoleDisplay();
+                            } else {
+                                context.getSource().sendFeedback(() -> Text.literal("No player to send text to, do not run in server console."), false);
+                            }
+                            return 1;
+                        }))
+                .then(literal("hideRole")
+                        .executes(context -> {
+                            ServerPlayerEntity player = context.getSource().getPlayer(); //gets player running command
+                            if (player != null) {
+                                BotcPlayer p = currentGame.findPlayer(player);
+                                p.disableRoleDisplay();
+                            } else {
+                                context.getSource().sendFeedback(() -> Text.literal("No player to send text to, do not run in server console."), false);
+                            }
+                            return 1;
+                        }))
+                .then(literal("toggleRole")
+                        .executes(context -> {
+                            ServerPlayerEntity player = context.getSource().getPlayer(); //gets player running command
+                            if (player != null) {
+                                BotcPlayer p = currentGame.findPlayer(player);
+                                p.toggleRoleDisplay();
                             } else {
                                 context.getSource().sendFeedback(() -> Text.literal("No player to send text to, do not run in server console."), false);
                             }
