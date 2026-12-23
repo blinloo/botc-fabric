@@ -50,7 +50,7 @@ public class BotcPlayer {
         this.loseGhostVote = true; //Change to false for banshee on ability activation
         this.willSurviveExecution = false;
         this.currentlyBeingExecuted = false;
-        this.showRoleDisplay = true;
+        this.showRoleDisplay = false; //Starts false so roles are not show before game initialisation
         if (p != null) {
             this.player = p;
             this.playerName = p.getStyledDisplayName();

@@ -515,6 +515,7 @@ public class BotcFab implements ModInitializer {
 
             for (BotcPlayer p : currentGame.getPlayers()) { //Give players in game the items they need, book, teleport items, paper and role item (nether star)
                 givePlayerGameItems(p.getPlayer());
+                p.enableRoleDisplay(); //Enables role display
 //                if (p.getRole() != null){
 //                    givePlayerRole(p.getPlayer(),p.getRole());
 //                }
