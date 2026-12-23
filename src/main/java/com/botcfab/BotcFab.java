@@ -950,9 +950,11 @@ public class BotcFab implements ModInitializer {
                                 showActionBar(p, formatRoleName(player.getRole()).append(" - ").append(formatRoleDesc(player.getRole()))); //Text.literal(player.getRole().getName())
                             }
                         }
-                        if (p.getOffHandStack().isOf(Items.NETHER_STAR)){
-                            p.getInventory().insertStack(p.getOffHandStack()); //Insert nether star into empty slot
+                        ItemStack offhand = p.getOffHandStack();
+                        if (offhand.isOf(Items.NETHER_STAR)){
+                            p.getInventory().insertStack(offhand); //Insert nether star into empty slot
                             p.getInventory().removeStack(40); //Slot 40 = offhand
+                            player.enableRoleDisplay(); //Enable role display for this player
                         }
                     }
                 }
